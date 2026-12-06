@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+*.env
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+
+# Local working folders
+/data/
+/runs/
+/tmp/
