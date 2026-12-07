@@ -1,8 +1,8 @@
 import torch
 import torch.nn.functional as F
 
-from versormt_eu10.layers import MoE, rope
-from versormt_eu10.network import BOS, UNK, Network
+from versormt.layers import MoE, rope
+from versormt.network import BOS, UNK, Network
 
 SOURCE = torch.tensor([[5, 9, 12, 30, 8]])
 NO_PAD = torch.zeros_like(SOURCE, dtype=torch.bool)

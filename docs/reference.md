@@ -3,7 +3,7 @@
 ## This repository
 
 ```
-versormt_eu10/
+versormt/
   translator.py   Translator: the public API
   network.py      the encoder, the decoder step with its KV cache, and beam search
   layers.py       attention with RoPE, SwiGLU, the mixture of experts, the post-norm layer

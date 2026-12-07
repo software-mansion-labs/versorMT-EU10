@@ -10,10 +10,10 @@ on:
   # Builds and tests the package, without publishing, when a change can affect it
   pull_request:
     paths:
-      - versormt_eu10/**
+      - versormt/**
       - tests/**
       - pyproject.toml
-      - README.md # the PyPI page
+      - PYPI.md # the PyPI page
       - LICENSE
       - .github/workflows/publish-pypi.yml
 
