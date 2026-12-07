@@ -3,9 +3,9 @@
 ## Translate a text
 
 ```python
-from versormt_eu10 import Translator
+from versormt import Translator
 
-translator = Translator.from_pretrained()
+translator = Translator.from_pretrained("versorMT-EU10")
 translator.translate("Where is the train station?", src="en", tgt="pl")
 ```
 
@@ -48,10 +48,11 @@ The model doesn't keep line breaks. To keep them, translate line by line:
 ## Weights and hardware
 
 ```python
-translator = Translator.from_pretrained(device="cpu")
+translator = Translator.from_pretrained("versorMT-EU10", device="cpu")
+translator = Translator.from_pretrained("owner/name")       # a Hugging Face repository
 translator = Translator.from_pretrained("path/to/weights")  # a local folder
 ```
 
 - **device:** the first available of CUDA, MPS and CPU by default. The model runs in fp32 on all of them.
 - **a local folder:** laid out as the [Hugging Face repository](reference.md#the-weights) is.
-- **revision:** the package loads a fixed commit of the released weights; `revision="main"` loads the latest.
+- **revision:** a branch, tag or commit of the repository; the latest commit by default.

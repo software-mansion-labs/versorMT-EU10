@@ -6,7 +6,7 @@ import sentencepiece as spm
 import torch
 from safetensors.torch import save_model
 
-from versormt_eu10.network import Network
+from versormt.network import Network
 
 VOCABULARY = 40
 CONFIG = {

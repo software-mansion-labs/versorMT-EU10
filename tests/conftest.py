@@ -2,8 +2,8 @@ import pytest
 import sentencepiece as spm
 
 from helpers import random_network, small_tokenizer
-from versormt_eu10 import Translator
-from versormt_eu10.network import Network
+from versormt import Translator
+from versormt.network import Network
 
 
 @pytest.fixture

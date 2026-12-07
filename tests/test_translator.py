@@ -5,9 +5,9 @@ import pytest
 import torch
 
 from helpers import CONFIG, SENTENCES, write_release
-from versormt_eu10 import Translator
-from versormt_eu10 import translator as module
-from versormt_eu10.network import Network
+from versormt import Translator
+from versormt import translator as module
+from versormt.network import Network
 
 
 def test_a_text_gives_a_string_and_a_list_gives_a_list(translator: Translator) -> None:
@@ -54,13 +54,12 @@ def test_a_local_folder_loads(tmp_path: Path, translator: Translator, network: N
     assert loaded.translate(SENTENCES, src="en", tgt="de") == translator.translate(SENTENCES, src="en", tgt="de")
 
 
-@pytest.mark.parametrize("name, given, expected", [
-    (module.REPOSITORY, None, module.REVISION),
-    (module.REPOSITORY, "main", "main"),
-    ("someone/else", None, None),
+@pytest.mark.parametrize("name, repository", [
+    ("versorMT-EU10", "software-mansion/versorMT-EU10"),
+    ("someone/else", "someone/else"),
 ])
-def test_only_the_released_repository_is_pinned(name, given, expected, tmp_path: Path, network: Network,
-                                                tokenizer_model: bytes, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_name_without_an_owner_is_software_mansions(name, repository, tmp_path: Path, network: Network,
+                                                      tokenizer_model: bytes, monkeypatch: pytest.MonkeyPatch) -> None:
     folder, asked = write_release(tmp_path / "release", network, tokenizer_model), []
 
     def download(repository, *, revision, token, allow_patterns):
@@ -68,5 +67,5 @@ def test_only_the_released_repository_is_pinned(name, given, expected, tmp_path:
         return str(folder)
 
     monkeypatch.setattr(module, "snapshot_download", download)
-    Translator.from_pretrained(name, revision=given, device="cpu")
-    assert asked == [(name, expected)]
+    Translator.from_pretrained(name, revision="v1", device="cpu")
+    assert asked == [(repository, "v1")]
