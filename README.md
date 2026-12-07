@@ -13,7 +13,7 @@
 </p>
 
 **versorMT-EU10** is a small **machine translation** model: one network that translates between any two of 10 European
-languages, without going through English. This repository holds the Python package that runs it.
+languages, without going through English. It runs with the `versormt` Python package.
 
 - **10 languages, 90 directions:** German, Greek, English, Spanish, French, Italian, Dutch, Polish, Portuguese, and
   Romanian.
@@ -24,10 +24,8 @@ languages, without going through English. This repository holds the Python packa
 
 ## Install
 
-From a clone of this repository:
-
 ```bash
-pip install .
+pip install versormt
 ```
 
 Python 3.10 or later. The weights download from [Hugging Face](https://huggingface.co/software-mansion/versorMT-EU10) on
@@ -36,9 +34,9 @@ first use. If it refuses the download, log in with `hf auth login`.
 ## Quick start
 
 ```python
-from versormt_eu10 import Translator
+from versormt import Translator
 
-translator = Translator.from_pretrained()
+translator = Translator.from_pretrained("versorMT-EU10")
 translator.translate("Where is the train station?", src="en", tgt="pl")
 # 'Gdzie jest stacja kolejowa?'
 ```

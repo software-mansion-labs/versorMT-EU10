@@ -13,7 +13,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from versormt_eu10.layers import Block, MoE, SwiGLU
+from versormt.layers import Block, MoE, SwiGLU
 
 UNK, BOS, EOS = 0, 1, 2
 

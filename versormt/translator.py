@@ -1,7 +1,7 @@
 """
 The public API: load the model and translate with it.
 
-    translator = Translator.from_pretrained()
+    translator = Translator.from_pretrained("versorMT-EU10")
     translator.translate("Where is the train station?", src="en", tgt="pl")
 """
 
@@ -15,12 +15,11 @@ import torch
 from huggingface_hub import snapshot_download
 from safetensors.torch import load_model
 
-from versormt_eu10.network import Network
+from versormt.network import Network
 
 logger = logging.getLogger(__name__)
 
-REPOSITORY = "software-mansion/versorMT-EU10"
-REVISION = "4ac8406e7446847d21ffb9e3e73e08cb3e5768fc"  # the released weights, in the format this code reads
+ORGANIZATION = "software-mansion"  # where a name without an owner is looked up
 WEIGHTS, TOKENIZER = "model/safetensors/fp32/model.safetensors", "model/tokenizer.model"
 
 
@@ -43,26 +42,27 @@ class Translator:
     @classmethod
     def from_pretrained(
         cls,
-        name_or_path: Union[str, Path] = REPOSITORY,
+        name_or_path: Union[str, Path],
         *,
         revision: Optional[str] = None,
         token: Optional[str] = None,
         device: Optional[Union[str, torch.device]] = None,
     ) -> "Translator":
         """
-        Loads the model from a Hugging Face repository, or from a local folder with the same files.
+        Loads the model by its name (versorMT-EU10), or from a Hugging Face repository (owner/name) or a local folder with
+        the same files.
 
-        - revision: a branch, tag or commit of the repository; by default the released weights' commit for
-          software-mansion/versorMT-EU10, and the latest commit for any other repository.
+        - revision: a branch, tag or commit of the repository; by default the latest commit.
         - token: a Hugging Face token; by default the one saved by `hf auth login`.
         - device: cuda, mps or cpu; by default the first one available.
         """
 
         folder = Path(name_or_path).expanduser()
         if not folder.is_dir():
-            revision = revision or (REVISION if str(name_or_path).lower() == REPOSITORY.lower() else None)
+            name = str(name_or_path)
+            repository = name if "/" in name else f"{ORGANIZATION}/{name}"
             files = ["config.json", WEIGHTS, TOKENIZER]
-            folder = Path(snapshot_download(str(name_or_path), revision=revision, token=token, allow_patterns=files))
+            folder = Path(snapshot_download(repository, revision=revision, token=token, allow_patterns=files))
         network = Network(json.loads((folder / "config.json").read_text(encoding="utf-8")))
         load_model(network, folder / WEIGHTS)
         network = network.to(_pick_device(device)).eval()

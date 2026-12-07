@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "versormt-eu10"
+name = "versormt"
 version = "1.0.0"
 description = "Translation between any two of 10 European languages with one 45M-parameter model"
-readme = "README.md"
+readme = "PYPI.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
 authors = [{name = "Software Mansion"}]
-keywords = ["translation", "machine-translation", "nmt", "multilingual", "european-languages"]
+keywords = ["translation", "machine-translation", "nmt", "multilingual"]
 classifiers = [
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
@@ -27,14 +27,18 @@ dependencies = [
     "sentencepiece>=0.2",
 ]
 
+[project.urls]
+Repository = "https://github.com/software-mansion-labs/versorMT-EU10"
+Model = "https://huggingface.co/software-mansion/versorMT-EU10"
+
 [project.optional-dependencies]
 test = ["pytest>=8"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["versormt_eu10"]
+packages = ["versormt"]
 
 [tool.hatch.build.targets.sdist]
-include = ["versormt_eu10", "tests", "docs", "README.md", "LICENSE"]
+include = ["versormt", "tests", "docs", "PYPI.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
