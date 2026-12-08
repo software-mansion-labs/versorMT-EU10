@@ -31,8 +31,4 @@ translator.translate(["Good morning!", "The library closes at eight."], src="en"
 `translator.languages` lists the language codes. `from_pretrained` picks CUDA, Apple's MPS, or the CPU, in that order;
 choose one with `device="cpu"`.
 
-## License
-
-Code and model weights: Apache 2.0.
-
 versorMT is created by [Software Mansion AI Labs](https://ai.swmansion.com/?utm_source=versormt&utm_medium=pypi).
