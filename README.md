@@ -69,6 +69,10 @@ models that cover them all. CPU time is per sentence, one at a time, on an Apple
 
 The full tables and the method are in the [overview](docs/overview.md#results).
 
+## License
+
+[Software Mansion AI License](LICENSE.md).
+
 ## Community Discord
 
 [Join the Software Mansion Community Discord](https://discord.swmansion.com) to chat about versorMT or other Software
