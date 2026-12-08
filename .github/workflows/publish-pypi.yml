@@ -14,6 +14,7 @@ on:
       - tests/**
       - pyproject.toml
       - PYPI.md # the PyPI page
+      - LICENSE
       - .github/workflows/publish-pypi.yml
 
 jobs:
