@@ -7,7 +7,6 @@ name = "versormt"
 version = "1.0.0"
 description = "Translation between any two of 10 European languages with one 45M-parameter model"
 readme = "PYPI.md"
-license = "Apache-2.0"
 requires-python = ">=3.10"
 authors = [{name = "Software Mansion"}]
 keywords = ["translation", "machine-translation", "nmt", "multilingual"]
@@ -38,7 +37,7 @@ test = ["pytest>=8"]
 packages = ["versormt"]
 
 [tool.hatch.build.targets.sdist]
-include = ["versormt", "tests", "docs", "PYPI.md", "LICENSE"]
+include = ["versormt", "tests", "docs", "PYPI.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

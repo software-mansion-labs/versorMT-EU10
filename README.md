@@ -7,8 +7,6 @@
 
 <p align="center">
   <a href="https://huggingface.co/software-mansion/versorMT-EU10"><img src="https://img.shields.io/badge/%F0%9F%A4%97-weights-bb3418?style=for-the-badge" alt="Weights on Hugging Face"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache%202.0-bb3418?style=for-the-badge" alt="Code license: Apache 2.0"></a>
-  <a href="https://huggingface.co/software-mansion/versorMT-EU10"><img src="https://img.shields.io/badge/weights-Apache%202.0-bb3418?style=for-the-badge" alt="Weights license: Apache 2.0"></a>
   <a href="https://discord.swmansion.com"><img src="https://img.shields.io/badge/Discord-join%20us-bb3418?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Software Mansion Discord"></a>
 </p>
 
@@ -70,10 +68,6 @@ models that cover them all. CPU time is per sentence, one at a time, on an Apple
 | [OPUS-MT mul-mul](https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-mul-mul) | 250M | 49.8 | 79.0 | 793 ms |
 
 The full tables and the method are in the [overview](docs/overview.md#results).
-
-## License
-
-Code and model weights: Apache 2.0; see [LICENSE](LICENSE).
 
 ## Community Discord
 
