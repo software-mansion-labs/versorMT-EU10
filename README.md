@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://huggingface.co/software-mansion/versorMT-EU10"><img src="https://img.shields.io/badge/%F0%9F%A4%97-weights-bb3418?style=for-the-badge" alt="Weights on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache%202.0-bb3418?style=for-the-badge" alt="Code license: Apache 2.0"></a>
-  <a href="LICENSE-WEIGHTS"><img src="https://img.shields.io/badge/weights-Software%20Mansion%20AI%20License-bb3418?style=for-the-badge" alt="Weights license: Software Mansion AI License"></a>
+  <a href="https://ai.swmansion.com/license/v1.0"><img src="https://img.shields.io/badge/weights-Software%20Mansion%20AI%20License-bb3418?style=for-the-badge" alt="Weights license: Software Mansion AI License"></a>
   <a href="https://discord.swmansion.com"><img src="https://img.shields.io/badge/Discord-join%20us-bb3418?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Software Mansion Discord"></a>
 </p>
 
@@ -74,7 +74,7 @@ The full tables and the method are in the [overview](docs/overview.md#results).
 ## License
 
 - Code: [Apache 2.0](LICENSE)
-- Model weights: [Software Mansion AI License](LICENSE-WEIGHTS)
+- Model weights: [Software Mansion AI License](https://ai.swmansion.com/license/v1.0)
 
 ## Community Discord
 

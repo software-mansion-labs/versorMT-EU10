@@ -34,6 +34,6 @@ choose one with `device="cpu"`.
 ## License
 
 - Code: Apache 2.0
-- Model weights: Software Mansion AI License
+- Model weights: [Software Mansion AI License](https://ai.swmansion.com/license/v1.0)
 
 versorMT is created by [Software Mansion AI Labs](https://ai.swmansion.com/?utm_source=versormt&utm_medium=pypi).
